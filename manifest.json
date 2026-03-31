@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Markdown for X Articles",
+  "version": "1.0.0",
+  "description": "Write X Articles in Markdown. Adds a Markdown editor overlay to the X Articles composer.",
+  "permissions": ["activeTab"],
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["lib/marked.min.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

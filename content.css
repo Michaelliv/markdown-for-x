@@ -1,0 +1,383 @@
+/* ─── Floating "Write in Markdown" button ─── */
+#xmd-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99999;
+  background: #1d9bf0;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  display: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: background 0.15s, transform 0.15s;
+}
+#xmd-fab:hover {
+  background: #1a8cd8;
+  transform: scale(1.05);
+}
+
+/* ─── Modal overlay ─── */
+#xmd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+#xmd-overlay.visible {
+  display: flex;
+}
+
+/* ─── Modal container ─── */
+#xmd-modal {
+  background: #15202b;
+  border-radius: 16px;
+  width: min(92vw, 860px);
+  height: min(88vh, 740px);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  overflow: hidden;
+}
+
+/* ─── Header ─── */
+#xmd-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid #38444d;
+}
+#xmd-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#xmd-header-left h2 {
+  margin: 0;
+  font-size: 17px;
+  color: #e7e9ea;
+  font-weight: 700;
+}
+#xmd-header-left .xmd-badge {
+  background: rgba(29,155,240,0.15);
+  color: #1d9bf0;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+#xmd-header-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ─── Steps bar ─── */
+#xmd-steps {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  gap: 0;
+  border-bottom: 1px solid #38444d;
+  background: rgba(0,0,0,0.15);
+}
+.xmd-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #556677;
+  white-space: nowrap;
+}
+.xmd-step.active {
+  color: #1d9bf0;
+}
+.xmd-step.done {
+  color: #00ba7c;
+}
+.xmd-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1.5px solid #556677;
+  flex-shrink: 0;
+}
+.xmd-step.active .xmd-step-num {
+  border-color: #1d9bf0;
+  background: #1d9bf0;
+  color: #fff;
+}
+.xmd-step.done .xmd-step-num {
+  border-color: #00ba7c;
+  background: #00ba7c;
+  color: #fff;
+}
+.xmd-step-arrow {
+  color: #38444d;
+  margin: 0 12px;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* ─── Tabs ─── */
+#xmd-tabs {
+  display: flex;
+  border-bottom: 1px solid #38444d;
+}
+.xmd-tab {
+  flex: 1;
+  padding: 10px;
+  text-align: center;
+  color: #8899a6;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+.xmd-tab:hover {
+  color: #e7e9ea;
+}
+.xmd-tab.active {
+  color: #1d9bf0;
+  border-bottom-color: #1d9bf0;
+}
+
+/* ─── Editor area ─── */
+#xmd-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+#xmd-editor {
+  width: 100%;
+  height: 100%;
+  background: #15202b;
+  color: #e7e9ea;
+  border: none;
+  padding: 16px 20px;
+  font-family: "SF Mono", "Fira Code", "Cascadia Code", Menlo, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+  tab-size: 2;
+}
+#xmd-editor::placeholder {
+  color: #556677;
+}
+
+#xmd-preview {
+  width: 100%;
+  height: 100%;
+  padding: 16px 20px;
+  overflow-y: auto;
+  color: #e7e9ea;
+  display: none;
+  line-height: 1.6;
+  font-size: 15px;
+}
+#xmd-preview h1, #xmd-preview h2, #xmd-preview h3 {
+  color: #e7e9ea;
+  margin: 1em 0 0.4em;
+}
+#xmd-preview h1 { font-size: 24px; }
+#xmd-preview h2 { font-size: 20px; }
+#xmd-preview h3 { font-size: 17px; }
+#xmd-preview p { margin: 0.5em 0; }
+#xmd-preview a { color: #1d9bf0; }
+#xmd-preview blockquote {
+  border-left: 3px solid #1d9bf0;
+  padding-left: 12px;
+  margin: 0.5em 0;
+  color: #8899a6;
+}
+#xmd-preview code {
+  background: #1c2938;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+#xmd-preview pre {
+  background: #1c2938;
+  padding: 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+#xmd-preview pre code {
+  background: none;
+  padding: 0;
+}
+#xmd-preview img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 8px 0;
+}
+#xmd-preview ul, #xmd-preview ol {
+  padding-left: 24px;
+  margin: 0.5em 0;
+}
+#xmd-preview hr {
+  border: none;
+  border-top: 1px solid #38444d;
+  margin: 1em 0;
+}
+
+/* ─── Footer ─── */
+#xmd-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-top: 1px solid #38444d;
+}
+#xmd-footer-info {
+  color: #8899a6;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#xmd-footer-info .xmd-shortcut {
+  background: #1c2938;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  color: #8899a6;
+  font-family: "SF Mono", Menlo, monospace;
+}
+
+/* ─── Buttons ─── */
+.xmd-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-family: inherit;
+}
+.xmd-btn-primary {
+  background: #1d9bf0;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.xmd-btn-primary:hover {
+  background: #1a8cd8;
+}
+.xmd-btn-ghost {
+  background: transparent;
+  color: #8899a6;
+  padding: 6px 10px;
+}
+.xmd-btn-ghost:hover {
+  color: #e7e9ea;
+  background: rgba(255,255,255,0.05);
+}
+.xmd-btn-file {
+  background: transparent;
+  color: #8899a6;
+  border: 1px dashed #38444d;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.xmd-btn-file:hover {
+  border-color: #1d9bf0;
+  color: #1d9bf0;
+}
+
+/* ─── Post-copy state ─── */
+#xmd-copy-done {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  height: 100%;
+  text-align: center;
+  padding: 40px;
+}
+#xmd-copy-done .xmd-done-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(0,186,124,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+#xmd-copy-done h3 {
+  color: #e7e9ea;
+  font-size: 20px;
+  margin: 0;
+}
+#xmd-copy-done p {
+  color: #8899a6;
+  font-size: 14px;
+  margin: 0;
+  max-width: 360px;
+  line-height: 1.5;
+}
+#xmd-copy-done .xmd-kbd {
+  display: inline-block;
+  background: #1c2938;
+  border: 1px solid #38444d;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e7e9ea;
+}
+#xmd-copy-done .xmd-images-note {
+  background: rgba(29,155,240,0.1);
+  border: 1px solid rgba(29,155,240,0.2);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: #1d9bf0;
+  max-width: 380px;
+}
+
+/* ─── Status toast ─── */
+#xmd-toast {
+  position: fixed;
+  bottom: 80px;
+  right: 24px;
+  z-index: 100001;
+  background: #1d9bf0;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  display: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: opacity 0.3s;
+}
